@@ -2396,20 +2396,27 @@ def calc_grad(gray):
         return;
       }
       const meta = RESULTS.find(r => r.id === id);
-      const src = `images/${id}.jpg`;
-      const im = new Image();
-      im.onload = () => {
-        setActivePreset(id);
-        renderLoadedImage(im, src, meta);
-      };
-      im.onerror = () => {
-        if (silentFallback) {
-          drawDemoScene();
-        } else {
-          sliderCaption.textContent = `${src} not found here — upload images/img1.jpg–img8.jpg alongside index.html on GitHub Pages, or click "Load Original Image" below.`;
-        }
-      };
-      im.src = src;
+      const candidates = [`${id}.jpg`, `images/${id}.jpg`, `${id}.JPG`, `${id}.jpeg`];
+      let attempt = 0;
+      function tryNext() {
+        const src = candidates[attempt++];
+        const im = new Image();
+        im.onload = () => {
+          setActivePreset(id);
+          renderLoadedImage(im, src, meta);
+        };
+        im.onerror = () => {
+          if (attempt < candidates.length) {
+            tryNext();
+          } else if (silentFallback) {
+            drawDemoScene();
+          } else {
+            sliderCaption.textContent = `${id}.jpg not found here — upload ${id}.jpg alongside index.html on GitHub Pages, or click "Load Original Image" below.`;
+          }
+        };
+        im.src = src;
+      }
+      tryNext();
     }
 
     presetBtns.forEach(btn => {
