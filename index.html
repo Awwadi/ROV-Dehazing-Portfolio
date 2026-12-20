@@ -2396,7 +2396,11 @@ def calc_grad(gray):
         return;
       }
       const meta = RESULTS.find(r => r.id === id);
-      const candidates = [`${id}.jpg`, `${id}.png`, `images/${id}.jpg`, `images/${id}.png`, `${id}.JPG`, `${id}.PNG`, `${id}.jpeg`];
+      const cap = id.charAt(0).toUpperCase() + id.slice(1);
+      const up = id.toUpperCase();
+      const candidates = id === 'img5'
+        ? [`${id}.png`, `${id}.PNG`, `${cap}.png`, `${up}.png`, `${up}.PNG`, `images/${id}.png`, `${id}.jpg`, `${id}.jpeg`, `${id}.webp`]
+        : [`${id}.jpg`, `${id}.png`, `images/${id}.jpg`, `images/${id}.png`, `${id}.JPG`, `${id}.PNG`, `${cap}.jpg`, `${cap}.png`, `${up}.jpg`, `${up}.png`, `${id}.jpeg`, `${id}.webp`];
       let attempt = 0;
       function tryNext() {
         const src = candidates[attempt++];
@@ -2411,7 +2415,7 @@ def calc_grad(gray):
           } else if (silentFallback) {
             drawDemoScene();
           } else {
-            sliderCaption.textContent = `${id}.jpg not found here — upload ${id}.jpg alongside index.html on GitHub Pages, or click "Load Original Image" below.`;
+            sliderCaption.textContent = `${id}.png / ${id}.jpg not found here — check the exact filename in your GitHub repo next to index.html, or click "Load Original Image" below.`;
           }
         };
         im.src = src;
