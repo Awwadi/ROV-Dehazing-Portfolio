@@ -2396,7 +2396,7 @@ def calc_grad(gray):
         return;
       }
       const meta = RESULTS.find(r => r.id === id);
-      const candidates = [`${id}.jpg`, `images/${id}.jpg`, `${id}.JPG`, `${id}.jpeg`];
+      const candidates = [`${id}.jpg`, `${id}.png`, `images/${id}.jpg`, `images/${id}.png`, `${id}.JPG`, `${id}.PNG`, `${id}.jpeg`];
       let attempt = 0;
       function tryNext() {
         const src = candidates[attempt++];
